@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculatrice</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="calculatrice">
+        <div class="haut">
+            <div class="partie1">
+                <div class="gauche1">
+                    <h3>CASIO</h3>
+                    <p>fx-991ES PLUS</p>
+                </div>
+                <div class="droite1"></div>
+            </div>
+            <div class="partie2">
+                <input type="text" id="display" disabled>
+            </div>
+        </div>
+        <div class="bas">
+            <div class="ligne1">
+                <span onclick="effacer()">X</span>
+                <span onclick="effacer()">AC</span>
+                <span onclick="ajouter(`%`)">%</span>
+                <span onclick="ajouter(`/`)" class="orange">/</span>
+            </div>
+            <div class="ligne2">
+                <span onclick="ajouter(`7`)">7</span>
+                <span onclick="ajouter(`8`)">8</span>
+                <span onclick="ajouter(`9`)">9</span>
+                <span onclick="ajouter(`*`)" class="orange">*</span>
+            </div>
+            <div class="ligne3">
+                <span onclick="ajouter(`4`)">4</span>
+                <span onclick="ajouter(`5`)">5</span>
+                <span onclick="ajouter(`6`)">6</span>
+                <span onclick="ajouter('-')" class="orange">-</span>
+            </div>
+            <div class="ligne4">
+                <span onclick="ajouter(`1`)">1</span>
+                <span onclick="ajouter(`2`)">2</span>
+                <span onclick="ajouter(`3`)">3</span>
+                <span onclick="ajouter('+')" class="orange">+</span>
+            </div>
+            <div class="ligne5">
+                <span onclick="ajouter(`/`)">\</span>
+                <span onclick="ajouter(`0`)">0</span>
+                <span onclick="ajouter(`.`)">.</span>
+                <span onclick="calculer()" class="orange">=</span>
+            </div>
+        </div>
+    </div>
+    <script>
+        let display = document.getElementById("display");
+
+        function ajouter(valeur) {
+            display.value += valeur;
+        }
+        function effacer() {
+            display.value = "";
+        }
+        function calculer() {
+            try {
+                display.value = eval(display.value);
+            } catch {
+                display.value = "Erreur";
+            }
+        }
+    </script>
+</body>
+
+</html>
